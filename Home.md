@@ -5,4 +5,5 @@ TensorFI is a configurable fault injector for applications written using the Ten
 The goal of the following pages is to provide information on the implementation, usage and programming of the TensorFI tool.
 
 [Design Principles](https://github.com/DependableSystemsLab/TensorFI/wiki/Design-Principles)
+
 [How TensorFI works](https://github.com/DependableSystemsLab/TensorFI/wiki/How-TensorFI-works)
