@@ -35,4 +35,4 @@ You are strongly encouraged to contribute code and file bug reports for the tool
 
 If you do make changes to it, make sure you can run the test cases in the \tests directory successfully (or add new test cases if you need them). Also, please conform to the Python coding guidelines and follow the same indentation as the rest of the code (TODO: Write a code style guide).
 
-Finally, if you like TensorFI and found it useful, please cite the [TensorFI paper](http://blogs.ubc.ca/karthik/files/2018/08/TensorFI-Camera-Ready.pdf). We would also appreciate receiving a quick email on your experience with it.
+Finally, if you like TensorFI and find it useful, please cite the [TensorFI paper](http://blogs.ubc.ca/karthik/files/2018/08/TensorFI-Camera-Ready.pdf). We would also appreciate receiving a quick email on your experience with it.
