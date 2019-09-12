@@ -52,7 +52,7 @@ You should add two new functions to _faultType.py_ for how the fault is to be in
 
 ### B. Adding a new operation to inject
 
-To support new operations, you should add the operation name to the `OPS` enum in _fiConfig.py_, along with a string representation (this would be the name used to refer to it in the _fiConfig.yaml_ file). If the operation is already supported for emulation in _injectFault.py_, then no more changes are needed. Otherwise, you also need to add fault injection functions for the operation (see D below).
+To support new operations, you should add the operation name to the `OPS` enum in _fiConfig.py_, along with a string representation (this would be the name used to refer to it in the _fiConfig.yaml_ file). If the operation is already supported for emulation in _injectFault.py_, then no more changes are needed. Otherwise, you also need to add fault injection functions for the operation (see [D](https://github.com/DependableSystemsLab/TensorFI/wiki/Programmer's-Guide#d-supporting-new-kinds-of-tensorflow-operations) below).
 
 ### C. Adding a new parameter to the config file
 
@@ -67,7 +67,7 @@ To parse the arguments from the original TensorFlow operations to the FI functio
 
 By convention, please call this function `injectFaultOperation`, where `Operation` is the name of the Tensorflow operation (feel free to abbreviate it as some of the operation names can be rather long). You may want to ensure that it has not already been defined in the table already. As for what the function needs to do, take a look at the other `injectFault` functions and follow their template. As a general rule, the `numpy` library has implemented most of the 
 TensorFlow operations, so you should be able to leverage them in most cases. Alternatively, you can also use the built-in TensorFlow implementation, e.g., `tf.nn.conv2d` within the FI function. The TensorFlow graph in the main program will not interfere with the one in the _injectFault.py_ module, thus we can leverage the TensorFlow implementation. Also, for the actual fault injection, you need to call the `condPerturb` function with the operation name passed as an argument. So you also need to add the operation name to the `OPS` enum in the _fiConfig_ file if 
-it's not already there, along with a string representation of it (see B above). 
+it's not already there, along with a string representation of it (see [B](https://github.com/DependableSystemsLab/TensorFI/wiki/Programmer's-Guide#b-adding-a-new-operation-to-inject) above). 
 
 ### E. Supporting new statistics gathering 
 
