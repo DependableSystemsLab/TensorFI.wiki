@@ -46,17 +46,19 @@ In other words, it is a generator for diffFunction that remembers the correct re
 
 This method is used to launch fault injection processes in parallel. The semantics are identical to launch except that it launces multiple threads or processes, each with the lanuch method. The arguments are:
 
-	1. numberOfInjections - Same as numInjections in launch
-	2. numberOfProcesses - Number of threads/processes to launch in parallel. We use the term thread/process interchangeably.
-		NOTE: The injections will be evenly divided among the threads except that the last thread will get more/less injections depending on the total number of injections
-	3. diffFunction - Same as the launch method's diffFunction
-	4. collectStatsList - A list of FIStats objects that has at least as many elements as the numeberOfProcesses. Each process writes its statistics to a separate element of the list in order, so what you get is the statistics corresponding to that process. You need to call collateStats with the list passed to the pLaunch function after it's done in order to collate all the statistics in one FiStats object.
-		NOTE: The behavior is unspecified if collectStatsList has objects of type other than FIStats.
-	5. parallel - Boolean flag to decide if the processes/threads should be launched in parallel (default value is True). It is pretty useful for debugging purposes.
-	6. useProcesses - Boolean flag to determine if processes or threads should be used for parallelism. Default value is False, which means threads are used by default. This is because TensorFlow doesn't play well with separate processes and hangs (FIXME in the future). However, because Python uses a Global Interpreter Lock (GIL), using threads may not result in true parallelism on a multi-core machine, as the threads will be serialized.	
-	7. timeout - An optional parameter specifying the maximum amount of time to wait for a thread. The default value is None, which means that there is no TimeOut. If it's specified, the main thread will wait for atmost timeout seconds	in the join call. NOTE: The behavior of the timedout thread can be unstable as the main thread will terminate the session, and leave the timedout thread hanging ! 	
+1. numberOfInjections - Same as numInjections in launch
+2. numberOfProcesses - Number of threads/processes to launch in parallel. We use the term thread/process interchangeably.
+NOTE: The injections will be evenly divided among the threads except that the last thread will get more/less injections depending on the total number of injections
+3. diffFunction - Same as the launch method's diffFunction
+4. collectStatsList - A list of FIStats objects that has at least as many elements as the numeberOfProcesses. Each process writes its statistics to a separate element of the list in order, so what you get is the statistics corresponding to that process. You need to call collateStats with the list passed to the pLaunch function after it's done in order to collate all the statistics in one FiStats object.
+NOTE: The behavior is unspecified if collectStatsList has objects of type other than FIStats.
+5. parallel - Boolean flag to decide if the processes/threads should be launched in parallel (default value is True). It is pretty useful for debugging purposes.
+6. useProcesses - Boolean flag to determine if processes or threads should be used for parallelism. Default value is False, which means threads are used by default. This is because TensorFlow doesn't play well with separate processes and hangs (FIXME in the future). However, because Python uses a Global Interpreter Lock (GIL), using threads may not result in true parallelism on a multi-core machine, as the threads will be serialized.	
+7. timeout - An optional parameter specifying the maximum amount of time to wait for a thread. The default value is None, which means that there is no TimeOut. If it's specified, the main thread will wait for atmost timeout seconds	in the join call. NOTE: The behavior of the timedout thread can be unstable as the main thread will terminate the session, and leave the timedout thread hanging ! 	
 		
-##### 5.doneInjections: This resets the session and replaces the monkey patched run with the original run method. No faults can be injected after this call. The purpose of this function is to allow TensorFlow to run at native speeds again after the injections are finished.
+##### 5.doneInjections:
+
+This resets the session and replaces the monkey patched run with the original run method. No faults can be injected after this call. The purpose of this function is to allow TensorFlow to run at native speeds again after the injections are finished.
 
 Config File: 
 ------------
@@ -67,6 +69,7 @@ Logging:
 --------
 
 By default, the fault injection logs are written to the file "name-log" where name is the name of the fault injector. The logs specify
+
 a. time of the injection (from experiment start time)
 b. runCount of the injection (for each experiment)
 c. count of the chosen operation (within an experiment)
