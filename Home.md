@@ -18,7 +18,7 @@ The goal of the following pages is to provide information on the implementation,
 
 4. [Usage Guide](https://github.com/DependableSystemsLab/TensorFI/wiki/Usage-Guide)
 
-   When you want to use it right away!
+   When you want to get started using it straight away!
 
 That said, there are a few limitations which can be improved upon.
 
