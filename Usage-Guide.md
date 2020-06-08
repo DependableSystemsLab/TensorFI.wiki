@@ -77,6 +77,98 @@ Config File:
 
 You can get the configuration parameters by calling getFIConfig(). This returns a FIConfig object (defined in fiConfig.py) whose fields can be used to read and modify the configuration values - this is useful for running experiments by repeatedly changing the config parameters in each run. Though the config file is read only once at the beginning, any changes to the FIConfig structure will be reflected in subsequent fault injection trials. The injectMap field of FIConfig keeps track of the probabilities for injecting into each instruction, referenced by the Enum Ops.
 
+Each config file includes 6 sections:
+
+1. A fault type for scalars and a fault type for tensors
+
+2. Operations and a probability
+
+3. A seed
+
+4. A skip count
+
+5. Number of instances an operation appears in the program
+
+6. An inject mode
+
+A sample file can be found in confFiles/default.yaml. Here is a detailed description of the 6 sections:
+
+1. The **fault types** for both scalars and tensors can be one of the following values:
+
+    1.1. None - does not inject fault
+
+    1.2. Rand - shuffle all the data items in the output of the target op into random values
+
+    1.3. Zero - change the value into all zeros
+
+    1.4. Rand-element - shuffle one of the data item in the output of the target op into random value
+
+    1.5. bitFlip-element - single bit-flip over one data item in the output of the target op
+
+    1.6. bitFlip-tensor - single bit-flip over all data items in the output of the target op
+
+    Example:
+
+    ```
+     ScalarFaultType: None
+     TensorFaultType: bitFlip-element
+    ```
+
+2. A full list of **operations** allowed is in fiConfig.py. One can change the Ops class in fiConfig.py to add new operations. Each operation coincides with a **probability**. This is used for the errorRate inject mode, where the probability represents the probability that a fault will be injected into that particular operation. This is used when InjectMode in section 6 is "errorRate".
+
+    Example:
+
+    ```
+    - ALL = 1.0
+    - LRN = 1.0
+    - EQUAL = 1.0
+    - SOFT-MAX = 1.0
+    ```
+
+3. **A seed** is used to seed the randomness of the fault injection. Fault injection will be random if unspecified.
+
+    Example:
+
+    ```
+    Seed: 1000
+    ```
+
+4. **The skip count** representing the number of operations to skip at the beginning of the program before beginning injecting faults.
+
+    Example:
+
+    ```
+    SkipCount: 1
+    ```
+
+5. **Instances** shares the same operations as section 2. Each operation coincides with a number representing the number of instances it occurs in a given model. This is used when InjectMode in section 6 is "dynamicInstance". The sum of all these numbers is used when InjectMode in section 6 is "oneFaultPerRun".
+
+    Example:
+
+    ```
+    - CONV2D = 2
+    - MAX-POOL = 2
+    - RELU = 3
+    - BIASADD = 2
+    - RESHAPE = 1
+    - ADD = 3
+    - MATMUL = 3
+    ```
+
+6. There are three **inject modes**:
+
+    6.1. errorRate: Uses the error rate specified in section 2 to determine which operations are injected with faults
+
+    6.2. dynamicInstance: Injects each operation type in the program once
+
+    6.3. oneFaultPerRun: Perform one random injection per run
+
+    Example: 
+
+    ```
+    InjectMode: "dynamicInstance"
+    ```
+
 Logging: 
 --------
 
